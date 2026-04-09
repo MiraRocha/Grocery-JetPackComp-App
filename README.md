@@ -8,7 +8,8 @@ O objetivo principal deste projeto foi praticar os seguintes conceitos:
 - **LazyColumn**: Renderização eficiente de listas de grandes dimensões.
 - **Sticky Headers**: Implementação de cabeçalhos que ficam fixos no topo durante o scroll.
 - **Composables Personalizados**: Criação de componentes reutilizáveis (`MyCustomHeader`, `MyCustomItem`).
-- **Gestão de Recursos**: Utilização de imagens (`painterResource`) e strings.
+- **Gestão de Recursos**: Utilização de imagens (`painterResource`) e recursos locais.
+- **Safe Areas & Edge-to-Edge**: Uso de `Scaffold`, `innerPadding` e `statusBarsPadding()` para evitar que o conteúdo fique por baixo da câmara ou barra de estado.
 - **Layouts**: Uso de `Column`, `Spacer`, `Card` e `Modifier` para estilização.
 
 ## 🛠️ Tecnologias Utilizadas
@@ -20,32 +21,24 @@ O objetivo principal deste projeto foi praticar os seguintes conceitos:
 ## 📂 Estrutura do Código
 
 ### 1. Modelo de Dados (`Item.kt`)
-Define a estrutura de cada produto na lista:
-
+Define a estrutura de cada produto:
 ```kotlin
-data class Item(
-    val title: String,
-    val description: String,
-    val image: Int // ID do recurso da imagem
-)
+data class Item(val title: String, val description: String, val image: Int)
 ```
 
 ### 2. UI Principal (`MainActivity.kt`)
-- **`LazyColumnWithStickyHeader`**: O componente principal que agrupa os dados num `Map` e utiliza a função `stickyHeader` da API experimental do Compose.
-- **`MyCustomHeader`**: Estiliza os títulos das categorias (Frutas/Vegetais) com um fundo colorido.
-- **`MyCustomItem`**: Define o aspeto de cada produto utilizando um `Card` que contém uma `Image` e `Text`.
+- **`enableEdgeToEdge()`**: Permite que a app use todo o ecrã.
+- **`Scaffold`**: Contentor que fornece os `padding values` corretos para evitar sobreposições com elementos do sistema.
+- **`statusBarsPadding()`**: Garante que o conteúdo respeita a área da câmara frontal.
 
 ## 🚀 Como Executar
-
-1. Clona este repositório.
-2. Abre o projeto no **Android Studio (Koala ou superior)**.
-3. Sincroniza o Gradle.
-4. Executa num Emulador ou Dispositivo Físico com API 24+.
+1. Abre o projeto no **Android Studio**.
+2. Sincroniza o Gradle.
+3. Executa num Emulador ou Dispositivo Físico.
 
 ## 💡 Notas de Implementação
-
-- **API Experimental**: Foi utilizada a anotação `@OptIn(ExperimentalFoundationApi::class)` para permitir o uso do `stickyHeader`.
-- **Escalamento de Imagem**: Usou-se `ContentScale.Crop` para garantir que as imagens dos produtos preenchem o espaço do card de forma harmoniosa.
+- **Sticky Headers**: Exigem a anotação `@OptIn(ExperimentalFoundationApi::class)`.
+- **Imagens**: Usou-se `ContentScale.Crop` para que as fotos dos produtos fiquem bem enquadradas nos cartões.
 
 ---
-**Nota de Estudo:** Este projeto serve como base para entender como o Compose lida com listas complexas e organização de componentes.
+**Nota de Estudo:** Lidar com a câmara (notch) e barras de sistema é essencial para criar apps profissionais. O uso de `Insets` no Compose facilita muito este processo.
