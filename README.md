@@ -42,3 +42,6 @@ data class Item(val title: String, val description: String, val image: Int)
 
 ---
 **Nota de Estudo:** Lidar com a câmara (notch) e barras de sistema é essencial para criar apps profissionais. O uso de `Insets` no Compose facilita muito este processo.
+
+<img width="448" height="936" alt="Captura de ecrã 2026-04-09 101255" src="https://github.com/user-attachments/assets/150c39f0-dbb0-446f-be98-120333a567bd" />
+<img width="430" height="928" alt="Captura de ecrã 2026-04-09 101307" src="https://github.com/user-attachments/assets/7bf5435f-dd1b-4dc3-b70b-696003ff45ab" />
